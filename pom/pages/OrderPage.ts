@@ -3,7 +3,7 @@ import { Input } from '../atoms/Input'
 import { Order } from '../atoms/Order'
 import { Error } from '../atoms/Error'
 import { AuthorizedPage } from './AuthorizedPage'
-import { Page } from '@playwright/test'
+import { Locator, Page } from '@playwright/test'
 
 export class OrderPage extends AuthorizedPage {
   readonly page: Page
@@ -16,6 +16,10 @@ export class OrderPage extends AuthorizedPage {
   readonly phoneFieldError: Error
   readonly searchOrderInput: Input
   readonly searchButton: Button
+  readonly notificationPopupText: Locator
+  readonly statusInput: Input
+  readonly closeOrderPopupButton: Button
+  readonly trackButton: Button
   // add more locators here
 
   constructor(page: Page) {
@@ -30,6 +34,10 @@ export class OrderPage extends AuthorizedPage {
     this.phoneFieldError = new Error(page, 'phone-input-error')
     this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
+    this.notificationPopupText = this.page.locator('span.notification-popup__text')
+    this.statusInput = new Input(page, 'searchOrder-input')
+    this.closeOrderPopupButton = new Button(page, 'orderSuccessfullyCreated-popup-close-button')
+    this.trackButton = new Button(page, 'searchOrder-submitButton')
   }
 
   async createOrder(username: string, phone: number, comment: string): Promise<void> {
@@ -40,5 +48,9 @@ export class OrderPage extends AuthorizedPage {
     await this.orderButton.checkEnabled()
     await this.orderButton.click()
     await this.orderPopup.checkVisible()
+  }
+
+  async getOrderId(): Promise<number> {
+    return Number((await(this.notificationPopupText.innerText())).split(':')[1].trim())
   }
 }

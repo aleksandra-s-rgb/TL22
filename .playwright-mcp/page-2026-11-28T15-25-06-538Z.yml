@@ -1,0 +1,37 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - link "Home page" [ref=f1e7] [cursor=pointer]:
+          - /url: /
+        - generic: Training app
+      - heading "Tallinn Delivery" [level=1] [ref=f1e8]
+      - generic:
+        - button "Status"
+      - generic:
+        - generic:
+          - button "×"
+          - generic:
+            - group:
+              - generic: Enter the tracking code
+              - spinbutton
+            - button "track"
+    - main [ref=f1e9]:
+      - generic [ref=f1e10]:
+        - group [ref=f1e11]:
+          - textbox "Login" [ref=f1e12]
+        - group [ref=f1e13]:
+          - textbox "Password" [ref=f1e14]
+        - button "Sign in" [ref=f1e15] [cursor=pointer]
+  - generic:
+    - generic [ref=f1e16]:
+      - button "EN" [ref=f1e17] [cursor=pointer]
+      - button "RU" [ref=f1e18] [cursor=pointer]
+      - button "ET" [ref=f1e19] [cursor=pointer]
+    - navigation [ref=f1e21]:
+      - link "Privacy Policy" [ref=f1e22] [cursor=pointer]:
+        - /url: /pdf/politics.pdf
+      - link "⚫ Cookie Policy ⚫" [ref=f1e23] [cursor=pointer]:
+        - /url: /pdf/cookie.pdf
+      - link "Terms of Service" [ref=f1e24] [cursor=pointer]:
+        - /url: /pdf/conditions.pdf

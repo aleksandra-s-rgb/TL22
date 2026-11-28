@@ -1,7 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test'
 import { BasePage } from '../pages/BasePage'
 
-export class Order extends BasePage{
+export class Order extends BasePage {
   page: Page
   orderPopup: Locator
 
@@ -14,6 +14,5 @@ export class Order extends BasePage{
   async checkVisible(visible = true): Promise<void> {
     await expect(this.orderPopup).toBeVisible({ visible: visible })
   }
-
 }
 
