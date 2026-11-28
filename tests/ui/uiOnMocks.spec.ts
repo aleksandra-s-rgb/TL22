@@ -8,13 +8,13 @@ import { ServerErrorPage } from '../../pom/pages/ServerErrorPage'
 const beUrl = 'https://backend.tallinn-learning.ee'
 const tempJWT =
   'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyLXFhYS1hbGwiLCJleHAiOjE3OTU4ODcyNzcsImlhdCI6MTc5NTg2OTI3N30.YWyxMAix7zpn7UkDXa1iXrALmH9Qhhoht1hO_lnd6sshiTk-OUbPf6H-pBfcQeIFwxZ1zUcH_jHaJFHTl-yBzA'
-const createdOrderResponse =
-{
-  status : 'OPEN', courierId : null,
-  customerName : 'test',
-  customerPhone : '1534564544',
-  comment : 'comment',
-  id : 21274
+const createdOrderResponse = {
+  status: 'OPEN',
+  courierId: null,
+  customerName: 'test',
+  customerPhone: '1534564544',
+  comment: 'comment',
+  id: 21274,
 }
 
 const deliveredOrderResponse = {
@@ -26,8 +26,6 @@ const deliveredOrderResponse = {
   id: 42424,
 }
 
-
-
 test.describe('All tests TL_22', async () => {
   test('TL-22.1 mocked signIn test', async ({ page }) => {
     const loginPage = new LoginPage(page)
@@ -35,10 +33,10 @@ test.describe('All tests TL_22', async () => {
     await loginPage.open()
     await loginPage.usernameField.fill(faker.lorem.word(10))
     await loginPage.passwordField.fill(faker.lorem.word(10))
-    await page.route(`${beUrl}/login/student`, async (route)=>{
+    await page.route(`${beUrl}/login/student`, async (route) => {
       await route.fulfill({
         status: 200,
-        body: tempJWT
+        body: tempJWT,
       })
     })
     await loginPage.signInButton.click()
@@ -70,7 +68,6 @@ test.describe('All tests TL_22', async () => {
           body: JSON.stringify(createdOrderResponse),
         })
       } else if (route.request().method() === 'GET') {
-
       } else {
         await route.abort()
       }
@@ -152,13 +149,13 @@ test.describe('All tests TL_22', async () => {
       } else {
         await route.abort()
       }
-      })
-      await orderPage.orderButton.click()
-      const innerText = await orderPage.notificationPopupText.innerText()
-      expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
+    })
+    await orderPage.orderButton.click()
+    const innerText = await orderPage.notificationPopupText.innerText()
+    expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
 
-      await orderPage.closeOrderPopupButton.click()
-      await page.route(`${beUrl}/orders**`, async (route) => {
+    await orderPage.closeOrderPopupButton.click()
+    await page.route(`${beUrl}/orders**`, async (route) => {
       if (route.request().method() === 'GET') {
         await route.fulfill({
           status: 200,
@@ -221,10 +218,10 @@ test.describe('All tests TL_22', async () => {
     await loginPage.open()
     await loginPage.usernameField.fill(faker.lorem.word(10))
     await loginPage.passwordField.fill(faker.lorem.word(10))
-    await page.route(`${beUrl}/login/student`, async (route)=>{
+    await page.route(`${beUrl}/login/student`, async (route) => {
       await route.fulfill({
         status: 200,
-        body: tempJWT
+        body: tempJWT,
       })
     })
     await loginPage.signInButton.click()
@@ -248,15 +245,15 @@ test.describe('All tests TL_22', async () => {
         await route.abort()
       }
 
-    await orderPage.orderButton.click()
-  const innerText = await orderPage.notificationPopupText.innerText()
-  expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
+      await orderPage.orderButton.click()
+      const innerText = await orderPage.notificationPopupText.innerText()
+      expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
 
-  await orderPage.closeOrderPopupButton.click()
-  await orderPage.statusButton.click()
-  await orderPage.statusInput.fill(createdOrderResponse.id)
-  await orderPage.trackButton.click()
-  await errorPage.checkServerErrorPageVisible()
-})
-})
+      await orderPage.closeOrderPopupButton.click()
+      await orderPage.statusButton.click()
+      await orderPage.statusInput.fill(createdOrderResponse.id)
+      await orderPage.trackButton.click()
+      await errorPage.checkServerErrorPageVisible()
+    })
+  })
 })
