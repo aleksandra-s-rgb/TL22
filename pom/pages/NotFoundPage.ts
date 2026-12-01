@@ -13,7 +13,7 @@ export class NotFoundPage extends AuthorizedPage {
     this.notFoundTitle = page.getByTestId('orderNotFound-title')
   }
 
-  async checkNotFoundPageVisible(visible = true): Promise<void> {
-    await expect(this.notFoundTitle).toBeVisible({ visible })
+  async checkNotFoundPageVisible(): Promise<void> {
+    await expect(this.notFoundTitle).toBeVisible()
   }
 }
