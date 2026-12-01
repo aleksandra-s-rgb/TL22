@@ -244,16 +244,15 @@ test.describe('All tests TL_22', async () => {
       } else {
         await route.abort()
       }
-
-      await orderPage.orderButton.click()
-      const innerText = await orderPage.notificationPopupText.innerText()
-      expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
-
-      await orderPage.closeOrderPopupButton.click()
-      await orderPage.statusButton.click()
-      await orderPage.statusInput.fill(createdOrderResponse.id)
-      await orderPage.trackButton.click()
-      await errorPage.checkServerErrorPageVisible()
     })
+    await orderPage.orderButton.click()
+    const innerText = await orderPage.notificationPopupText.innerText()
+    expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy()
+
+    await orderPage.closeOrderPopupButton.click()
+    await orderPage.statusButton.click()
+    await orderPage.statusInput.fill(createdOrderResponse.id)
+    await orderPage.trackButton.click()
+    await errorPage.checkServerErrorPageVisible()
   })
 })
